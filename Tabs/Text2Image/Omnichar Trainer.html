@@ -1,0 +1,59 @@
+<div class="omnichar-trainer" id="omnichar_trainer">
+    <section class="omnichar-card">
+        <h3>Omnichar Trainer</h3>
+        <p class="omnichar-hint">Trains a LoRA on your GPU with Omnichar's engine. Results land in <code>Models/Lora/Omnichar</code>, ready for the LoRA picker.</p>
+        <div class="omnichar-row">
+            <span>Trainer: <b id="omnichar_state">checking...</b></span>
+            <button class="basic-button" id="omnichar_install_button" onclick="omnicharTrainer.install()">Install trainer</button>
+            <button class="basic-button" id="omnichar_start_button" onclick="omnicharTrainer.start()">Start trainer</button>
+            <button class="basic-button" id="omnichar_stop_button" onclick="omnicharTrainer.stop()">Stop trainer</button>
+            <button class="basic-button" onclick="omnicharTrainer.toggleLog()">Log</button>
+        </div>
+        <pre class="omnichar-log" id="omnichar_log" style="display:none"></pre>
+    </section>
+
+    <section class="omnichar-card omnichar-needs-running">
+        <h4>1. Dataset</h4>
+        <div class="omnichar-row">
+            <select id="omnichar_dataset" onchange="omnicharTrainer.selectDataset()"></select>
+            <input type="text" id="omnichar_new_dataset" placeholder="New dataset name" maxlength="80">
+            <input type="text" id="omnichar_trigger" placeholder="Trigger word (optional)" maxlength="40">
+            <button class="basic-button" onclick="omnicharTrainer.createDataset()">Create</button>
+        </div>
+        <div class="omnichar-row">
+            <input type="file" id="omnichar_files" accept="image/png,image/jpeg,image/webp" multiple>
+            <button class="basic-button" onclick="omnicharTrainer.uploadFiles()">Add images</button>
+            <select id="omnichar_caption_style">
+                <option value="sentence">Sentence captions</option>
+                <option value="tags">Tag captions</option>
+            </select>
+            <button class="basic-button" onclick="omnicharTrainer.autoCaption()">Auto-caption</button>
+        </div>
+        <div class="omnichar-items" id="omnichar_items"></div>
+    </section>
+
+    <section class="omnichar-card omnichar-needs-running">
+        <h4>2. Train</h4>
+        <div class="omnichar-grid">
+            <label>Model <select id="omnichar_arch" onchange="omnicharTrainer.archChanged()"></select></label>
+            <label>Base <select id="omnichar_base" onchange="omnicharTrainer.checkModels()"></select></label>
+            <label>Steps <input type="number" id="omnichar_steps" min="50" max="20000" step="50" value="1500"></label>
+            <label>Rank <input type="number" id="omnichar_rank" min="1" max="128" value="16"></label>
+            <label>Learning rate <input type="number" id="omnichar_lr" min="0.000001" max="0.01" step="0.00001" value="0.0001"></label>
+            <label>Resolution <select id="omnichar_resolution"><option>512</option><option>768</option><option selected>1024</option></select></label>
+            <label>Checkpoint every <input type="number" id="omnichar_save_every" min="50" max="5000" step="50" value="250"></label>
+            <label>Output name <input type="text" id="omnichar_output" maxlength="80" placeholder="from the dataset name"></label>
+        </div>
+        <div class="omnichar-row">
+            <span id="omnichar_models" class="omnichar-hint"></span>
+            <button class="basic-button" id="omnichar_download_button" style="display:none" onclick="omnicharTrainer.downloadModels()">Download base model</button>
+        </div>
+        <p class="omnichar-hint" id="omnichar_resolved"></p>
+        <button class="basic-button omnichar-primary" onclick="omnicharTrainer.startRun()">Start training</button>
+    </section>
+
+    <section class="omnichar-card omnichar-needs-running">
+        <h4>3. Runs</h4>
+        <div id="omnichar_runs"></div>
+    </section>
+</div>

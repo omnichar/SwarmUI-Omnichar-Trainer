@@ -1,0 +1,17 @@
+/* Omnichar Trainer tab; colors come from the active Swarm theme. */
+.omnichar-trainer { padding: 1rem; overflow-y: auto; max-height: 100%; }
+.omnichar-card { border: 1px solid var(--light-border, #444); border-radius: 0.5rem; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+.omnichar-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.4rem 0; }
+.omnichar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.5rem 1rem; margin-bottom: 0.5rem; }
+.omnichar-grid label { display: flex; flex-direction: column; gap: 0.2rem; }
+.omnichar-hint { opacity: 0.75; font-size: 0.9em; }
+.omnichar-error { color: #e57373; white-space: pre-wrap; }
+.omnichar-log { max-height: 16rem; overflow: auto; font-size: 0.8em; white-space: pre-wrap; }
+.omnichar-items { max-height: 22rem; overflow-y: auto; }
+.omnichar-item { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.3rem 0; }
+.omnichar-item textarea { flex: 1; min-height: 2.5rem; }
+.omnichar-run { padding: 0.5rem 0; border-top: 1px solid var(--light-border, #444); }
+.omnichar-bar { height: 3px; background: var(--light-border, #444); margin: 0.4rem 0; }
+.omnichar-bar-fill { height: 100%; background: var(--emphasis, #34d399); }
+.omnichar-snapshots { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.omnichar-primary { font-weight: bold; }
