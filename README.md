@@ -4,9 +4,8 @@
 
 **Train LoRAs on your own GPU from a SwarmUI tab.**
 
-Omnichar's LoRA trainer for SwarmUI. Build a dataset, auto-caption it and train a LoRA for
-Z-Image, FLUX.2 klein or Krea 2. Results land in `Models/Lora/Omnichar`, ready for Swarm's LoRA
-picker. Everything runs locally, with no account.
+Build a dataset, auto-caption it and train a LoRA for Z-Image, FLUX.2 klein or Krea 2. Everything
+runs locally, with no account.
 
 [**Install**](#installation) ·
 [**Train a LoRA**](#train-a-lora) ·
@@ -63,8 +62,8 @@ The tab needs the `omnichar_train` permission, which power users have by default
 4. **Train**: pick a model. If its base weights are missing, click **Download base model**. Then
    click **Start training**.
 
-Before a run starts, Swarm frees its ComfyUI VRAM; avoid generating while a run is going, because
-both need the GPU. Checkpoints can be exported mid-run.
+Swarm frees its ComfyUI VRAM before a run starts. Don't generate during a run, because both need
+the GPU. You can export checkpoints mid-run.
 
 A 300-step FLUX.2 klein run on 26 skin-texture images, the same seeds without (top) and with
 (bottom) the LoRA:
@@ -73,11 +72,11 @@ A 300-step FLUX.2 klein run on 26 skin-texture images, the same seeds without (t
 
 ## Security
 
-- The engine listens on `127.0.0.1` only. The browser never talks to it directly: every call goes
-  through Swarm, is checked against your Swarm permissions, and is limited to a fixed list of
-  training calls.
-- Calls that take a server path or download from a URL are not exposed. The base-model download
-  only fetches the engine's own fixed list of files.
+- The engine listens on `127.0.0.1` only. The browser never talks to it directly. Every call goes
+  through Swarm, which checks your Swarm permissions and forwards only a fixed list of training
+  calls.
+- Swarm does not forward calls that take a server path or download from a URL. The base-model
+  download only fetches the engine's own fixed list of files.
 - Uploads must be PNG, JPEG or WebP, up to 32 MB each.
 
 ## Known issue
