@@ -44,7 +44,6 @@ public static class TrainerAPI
         JObject result = new()
         {
             ["state"] = TrainerCore.CurrentState(),
-            ["lora_folder"] = "Lora/Omnichar",
             ["characters"] = new JArray(OmnicharTrainerExtension.ListCharacters())
         };
         if (include_log)
