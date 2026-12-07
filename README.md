@@ -4,8 +4,8 @@
 
 **Train LoRAs on your own GPU from a SwarmUI tab.**
 
-Build a dataset, auto-caption it and train a LoRA for Z-Image, FLUX.2 klein or Krea 2. Everything
-runs locally, with no account.
+Build a dataset, auto-caption it and train a LoRA for Z-Image, Krea 2, FLUX.1, FLUX.2 klein or
+MOSS-Image. Everything runs locally, with no account.
 
 [**Install**](#installation) ·
 [**Train a LoRA**](#train-a-lora) ·
@@ -61,6 +61,17 @@ The tab needs the `omnichar_train` permission, which power users have by default
    yourself.
 4. **Train**: pick a model. If its base weights are missing, click **Download base model**. Then
    click **Start training**.
+
+| Model | Base options |
+| --- | --- |
+| Z-Image | De-Turbo, or Turbo with a training adapter |
+| Krea 2 | RAW (recommended), or Turbo with a training adapter |
+| FLUX.1 | dev (non-commercial licence) |
+| FLUX.2 klein | Base 4B (recommended), or Base 9B (needs about 22 GB) |
+| MOSS-Image | SFT or Base, each in int8 (recommended) or bf16 |
+
+Omnichar Studio also trains MiniMax H3 and LTX-2.5 LoRAs, but those learn from video clips, which
+this tab cannot upload. A full run has been tested here on FLUX.2 klein.
 
 Swarm frees its ComfyUI VRAM before a run starts. Don't generate during a run, because both need
 the GPU. You can export checkpoints mid-run.

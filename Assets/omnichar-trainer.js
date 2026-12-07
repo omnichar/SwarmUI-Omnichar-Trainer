@@ -1,11 +1,13 @@
 // Omnichar Trainer tab for SwarmUI: datasets, captions, base models and runs, all through Swarm API routes.
 
 class OmnicharTrainer {
-    // Recommended base first, mirroring Omnichar Studio's Trainer.
+    // Studio's image archs and bases, recommended first; its video archs train from clips, which this tab cannot upload.
     static ARCHS = {
         'z-image': { label: 'Z-Image', bases: [['deturbo', 'Z-Image De-Turbo'], ['turbo_adapter', 'Z-Image Turbo (+ training adapter)']] },
-        'flux2': { label: 'FLUX.2 klein', bases: [['raw', 'FLUX.2 klein Base 4B (recommended)'], ['raw_9b', 'FLUX.2 klein Base 9B (needs ~22GB)']] },
         'krea2': { label: 'Krea 2', bases: [['raw', 'Krea 2 RAW (recommended)'], ['turbo_adapter', 'Krea 2 Turbo (+ training adapter)']] },
+        'flux1': { label: 'FLUX.1', bases: [['raw', 'FLUX.1 dev (required)']] },
+        'flux2': { label: 'FLUX.2 klein', bases: [['raw', 'FLUX.2 klein Base 4B (recommended)'], ['raw_9b', 'FLUX.2 klein Base 9B (needs ~22GB)']] },
+        'moss-image': { label: 'MOSS-Image', bases: [['sft', 'MOSS-Image SFT, int8 (recommended)'], ['sft_bf16', 'MOSS-Image SFT, bf16'], ['raw', 'MOSS-Image Base, int8'], ['raw_bf16', 'MOSS-Image Base, bf16']] },
     };
 
     constructor() {
