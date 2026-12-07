@@ -4,20 +4,39 @@
 
 **Train LoRAs on your own GPU from a SwarmUI tab.**
 
-Build a dataset, auto-caption it, and train a LoRA for Z-Image, FLUX.2 klein or Krea 2. Results
-land in `Models/Lora/Omnichar`, ready for Swarm's LoRA picker. Everything runs locally.
+Omnichar's LoRA trainer for SwarmUI. Build a dataset, auto-caption it and train a LoRA for
+Z-Image, FLUX.2 klein or Krea 2. Results land in `Models/Lora/Omnichar`, ready for Swarm's LoRA
+picker. Everything runs locally, with no account.
 
+[**Install**](#installation) ·
+[**Train a LoRA**](#train-a-lora) ·
+[**SwarmUI Omnichar**](https://github.com/omnichar/SwarmUI-Omnichar) ·
+[**Omnichar Studio**](https://github.com/omnichar/OmniChar)
+
+[![Website][website-shield]][website-url]
 [![License: MIT][license-shield]][license-url]
+[![Python 3.10+][python-shield]][python-url]
 [![SwarmUI extension][swarm-shield]][swarm-url]
+<br>
+[![Discord][discord-shield]][discord-url]
+[![Reddit][reddit-shield]][reddit-url]
 
 <img width="1600" alt="The Omnichar Trainer tab after a finished run" src="docs/trainer-tab.png" />
 
 </div>
 
+[website-shield]: https://img.shields.io/badge/Website-omnichar.org-blue?style=flat
+[website-url]: https://omnichar.org
 [license-shield]: https://img.shields.io/badge/License-MIT-blue?style=flat
 [license-url]: LICENSE
+[python-shield]: https://img.shields.io/badge/Python-3.10%2B-blue?style=flat&logo=python&logoColor=white
+[python-url]: https://www.python.org/downloads/
 [swarm-shield]: https://img.shields.io/badge/SwarmUI-extension-blue?style=flat
 [swarm-url]: https://github.com/mcmonkeyprojects/SwarmUI
+[discord-shield]: https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white&style=flat
+[discord-url]: https://discord.gg/cSUS88VdY9
+[reddit-shield]: https://img.shields.io/badge/Reddit-r%2Fomnichar-FF4500?logo=reddit&logoColor=white&style=flat
+[reddit-url]: https://www.reddit.com/r/omnichar/
 
 This is separate from [SwarmUI Omnichar](https://github.com/omnichar/SwarmUI-Omnichar), the
 character extension, because it installs a multi-GB training engine. Each works without the other.
